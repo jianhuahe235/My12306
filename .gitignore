@@ -1,0 +1,26 @@
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 构建产物 / 依赖 ----------
+target/
+**/target/
+*.class
+*.log
+node_modules/
+dist/
+
+# ---------- 本地敏感配置，不要提交 ----------
+.env
+.env.*
+application-local.yml
+application-local.yaml
+**/application-local.yml
+**/application-local.yaml

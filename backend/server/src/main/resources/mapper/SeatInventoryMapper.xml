@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.my12306.server.mapper.SeatInventoryMapper">
+
+    <!--
+        TODO 库存业务实现时，在这里补充自定义 SQL（接口方法同步加到 SeatInventoryMapper）：
+
+        1. 预占（可售 -> 预占）：
+           UPDATE seat_inventory
+              SET remaining = remaining - 1, reserved = reserved + 1
+            WHERE train_id = #{trainId}
+              AND travel_date = #{travelDate}
+              AND seat_type = #{seatType}
+              AND remaining > 0
+
+        2. 确认已售（预占 -> 已售）：
+           UPDATE seat_inventory
+              SET reserved = reserved - 1, sold = sold + 1
+            WHERE train_id = #{trainId}
+              AND travel_date = #{travelDate}
+              AND seat_type = #{seatType}
+              AND reserved > 0
+
+        3. 释放预占（预占 -> 可售）：
+           UPDATE seat_inventory
+              SET reserved = reserved - 1, remaining = remaining + 1
+            WHERE train_id = #{trainId}
+              AND travel_date = #{travelDate}
+              AND seat_type = #{seatType}
+              AND reserved > 0
+
+        说明：上面只是 SQL 草案，骨架阶段不执行；真正实现时 Service 层要检查影响行数。
+    -->
+
+</mapper>
